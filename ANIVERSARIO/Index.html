@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Aniversario</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .heart-pulse {
+            font-size: 5rem;
+            color: #e94560;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #f1f1f1;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 1s;
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            color: #e94560;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        /* Secciones */
+        section {
+            padding: 100px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #e94560;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: #e94560;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        /* Efectos de entrada para secciones */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .slide-in-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(100px);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .slide-in-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 1s, transform 1s;
+        }
+        
+        .zoom-in.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Máquina de escribir */
+        .typewriter-container {
+            background-color: rgba(15, 52, 96, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 800px;
+            border-left: 5px solid #e94560;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .typewriter-text {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            min-height: 120px;
+            position: relative;
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #e94560;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* Galería */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .photo {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            transition: transform 0.5s, box-shadow 0.5s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+        
+        .photo:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 25px rgba(233, 69, 96, 0.4);
+        }
+        
+        /* Contador */
+        .counter {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .counter-item {
+            background-color: rgba(233, 69, 96, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            min-width: 120px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+        
+        .counter-number {
+            font-size: 3rem;
+            color: #e94560;
+            font-weight: bold;
+        }
+        
+        .counter-label {
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        
+        /* Mensaje final */
+        .message-container {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1) 0%, rgba(15, 52, 96, 0.2) 100%);
+            border-radius: 20px;
+            padding: 50px;
+            margin-top: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-container::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-color: rgba(233, 69, 96, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+        
+        .message-container::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-color: rgba(233, 69, 96, 0.1);
+            border-radius: 50%;
+            bottom: -80px;
+            left: -80px;
+        }
+        
+        .heart-btn {
+            background-color: #e94560;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+        }
+        
+        .heart-btn:hover {
+            background-color: #ff5773;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.6);
+        }
+        
+        /* Efecto de confeti */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background-color: #e94560;
+            top: 0;
+            opacity: 0;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background-color: rgba(10, 10, 20, 0.8);
+            margin-top: 50px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .content {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+            
+            .counter-item {
+                min-width: 100px;
+                padding: 15px;
+            }
+            
+            .counter-number {
+                font-size: 2.2rem;
+            }
+            
+            .message-container {
+                padding: 30px 20px;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas en el fondo -->
+    <div id="particles-js"></div>
+    
+    <!-- Encabezado -->
+    <header>
+        <div class="heart-pulse">
+            <i class="fas fa-heart"></i>
+        </div>
+        <h1 class="title">Nuestro Aniversario</h1>
+        <p class="subtitle">Celebrando nuestro amor que crece cada día</p>
+        <div class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+    
+    <!-- Sección 1: Nuestra historia -->
+    <section id="history" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">Nuestra Historia</h2>
+            <div class="content">
+                <p>Desde el primer momento en que te vi, supe que mi vida cambiaría para siempre. Cada día a tu lado es un regalo que atesoro en lo más profundo de mi corazón.</p>
+                
+                <div class="typewriter-container">
+                    <div class="typewriter-text" id="typewriter-text-1"></div>
+                </div>
+                
+                <p>Recuerdo cada risa, cada mirada, cada momento compartido. Eres la razón por la que mi corazón late con tanta fuerza y mi sonrisa brilla cada día.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección 2: Momentos especiales -->
+    <section id="moments" class="slide-in-left">
+        <div class="container">
+            <h2 class="section-title">Momentos Especiales</h2>
+            <div class="content">
+                <p>Hemos creado recuerdos inolvidables juntos. Cada instante a tu lado se convierte en un tesoro que guardo con cariño.</p>
+                
+                <div class="gallery">
+                    <div class="photo" style="background-image: url('12345.jpg');"></div>
+                    <div class="photo" style="background-image: url('54321.jpg');"></div>
+                    <div class="photo" style="background-image: url('1234567.jpg');"></div>
+                    <div class="photo" style="background-image: url('60203343_2023347614444111_1188251368712830976_n.jpg');"></div>
+                </div>
+                
+                <div class="typewriter-container">
+                    <div class="typewriter-text" id="typewriter-text-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección 3: Contador de tiempo -->
+    <section id="counter" class="zoom-in">
+        <div class="container">
+            <h2 class="section-title">Tiempo Juntos</h2>
+            <div class="content">
+                <p>Cada momento a tu lado cuenta. Llevamos compartiendo risas, sueños y amor:</p>
+                
+                <div class="counter">
+                    <div class="counter-item">
+                        <div class="counter-number" id="years">0</div>
+                        <div class="counter-label">Años</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" id="months">0</div>
+                        <div class="counter-label">Meses</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" id="days">0</div>
+                        <div class="counter-label">Días</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" id="hours">0</div>
+                        <div class="counter-label">Horas</div>
+                    </div>
+                </div>
+                
+                <p>Y seguiremos sumando momentos inolvidables juntos. Eres mi persona favorita en este mundo.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección 4: Mensaje especial -->
+    <section id="message" class="slide-in-right">
+        <div class="container">
+            <h2 class="section-title">Para Ti</h2>
+            <div class="content">
+                <div class="message-container">
+                    <p>Eres la luz que ilumina mis días, la calma en mis tormentas, la razón de mi sonrisa cada mañana.</p>
+                    <p>Contigo he aprendido el verdadero significado del amor, ese que no se mide en tiempo sino en momentos, en risas compartidas, en miradas cómplices, en abrazos que lo dicen todo.</p>
+                    <p>Gracias por elegirme cada día, por amarme con tus virtudes y defectos, por construir conmigo este camino maravilloso.</p>
+                    <p>Te amo más de lo que las palabras pueden expresar y más de lo que el tiempo puede medir.</p>
+                    
+                    <div class="typewriter-container">
+                        <div class="typewriter-text" id="typewriter-text-3"></div>
+                    </div>
+                    
+                    <button class="heart-btn" id="surprise-btn">
+                        <i class="fas fa-heart"></i> Haz clic para una sorpresa
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Creado con <i class="fas fa-heart" style="color: #e94560;"></i> para celebrar nuestro amor</p>
+            <p>¡Feliz aniversario, mi amor! ❤️</p>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Inicializar partículas en el fondo
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#e94560" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#e94560",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            }
+        });
+        
+        // Textos para la máquina de escribir
+        const typewriterTexts = [
+            "Eres mi persona favorita con quien compartir la vida. Cada día a tu lado es una aventura maravillosa que no cambiaría por nada en este mundo.",
+            "Me encanta cómo tu risa ilumina cualquier lugar, cómo tu mirada me hace sentir en casa, cómo tu amor transforma mis días en algo extraordinario.",
+            "Prometo amarte en cada momento, en cada risa, en cada lágrima, en cada sueño y en cada realidad. Eres mi eterno hoy y mi mañana prometido."
+        ];
+        
+        // Máquina de escribir
+        class TypeWriter {
+            constructor(elementId, text, speed = 50) {
+                this.element = document.getElementById(elementId);
+                this.text = text;
+                this.speed = speed;
+                this.index = 0;
+                this.isDeleting = false;
+                this.timer = null;
+            }
+            
+            type() {
+                const currentText = this.text.substring(0, this.index);
+                this.element.innerHTML = currentText + '<span class="cursor"></span>';
+                
+                if (!this.isDeleting && this.index < this.text.length) {
+                    this.index++;
+                    this.timer = setTimeout(() => this.type(), this.speed);
+                } else if (this.isDeleting && this.index > 0) {
+                    this.index--;
+                    this.timer = setTimeout(() => this.type(), this.speed / 2);
+                } else if (!this.isDeleting && this.index === this.text.length) {
+                    // Esperar antes de empezar a borrar
+                    setTimeout(() => {
+                        this.isDeleting = true;
+                        this.timer = setTimeout(() => this.type(), 1000);
+                    }, 2000);
+                } else if (this.isDeleting && this.index === 0) {
+                    this.isDeleting = false;
+                    // Esperar antes de empezar de nuevo
+                    setTimeout(() => {
+                        this.timer = setTimeout(() => this.type(), 500);
+                    }, 500);
+                }
+            }
+            
+            start() {
+                if (this.timer) {
+                    clearTimeout(this.timer);
+                }
+                this.type();
+            }
+        }
+        
+        // Inicializar máquinas de escribir cuando la sección es visible
+        const typewriters = [];
+        
+        // Intersection Observer para animaciones al hacer scroll
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: "0px 0px -100px 0px"
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Iniciar máquina de escribir cuando la sección correspondiente sea visible
+                    if (entry.target.id === 'history' && !typewriters[0]) {
+                        typewriters[0] = new TypeWriter('typewriter-text-1', typewriterTexts[0]);
+                        typewriters[0].start();
+                    } else if (entry.target.id === 'moments' && !typewriters[1]) {
+                        typewriters[1] = new TypeWriter('typewriter-text-2', typewriterTexts[1]);
+                        typewriters[1].start();
+                    } else if (entry.target.id === 'message' && !typewriters[2]) {
+                        typewriters[2] = new TypeWriter('typewriter-text-3', typewriterTexts[2]);
+                        typewriters[2].start();
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observar todas las secciones
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Contador de tiempo juntos (desde una fecha específica)
+        function updateCounter() {
+            // Fecha de inicio de la relación (cambia esta fecha por la tuya)
+            const startDate = new Date('2020-06-15');
+            const now = new Date();
+            
+            // Calcular diferencia
+            const diffTime = Math.abs(now - startDate);
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            // Calcular años, meses, días
+            const years = Math.floor(diffDays / 365);
+            const months = Math.floor((diffDays % 365) / 30);
+            const days = diffDays % 30;
+            
+            // Calcular horas
+            const hours = Math.floor(diffTime / (1000 * 60 * 60)) % 24;
+            
+            // Actualizar elementos
+            document.getElementById('years').textContent = years;
+            document.getElementById('months').textContent = months;
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            
+            // Animación de conteo
+            animateCounter('years', years);
+            animateCounter('months', months);
+            animateCounter('days', days);
+            animateCounter('hours', hours);
+        }
+        
+        // Animación de números
+        function animateCounter(id, finalValue) {
+            let element = document.getElementById(id);
+            let current = parseInt(element.textContent);
+            let increment = finalValue > current ? 1 : -1;
+            
+            let timer = setInterval(() => {
+                current += increment;
+                element.textContent = current;
+                
+                if (current === finalValue) {
+                    clearInterval(timer);
+                }
+            }, 50);
+        }
+        
+        // Efecto de confeti
+        function createConfetti() {
+            const colors = ['#e94560', '#4cc9f0', '#4361ee', '#3a0ca3', '#7209b7'];
+            const confettiCount = 150;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                
+                document.body.appendChild(confetti);
+                
+                // Animación
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Eliminar después de la animación
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // Efecto de movimiento del ratón
+        document.addEventListener('mousemove', (e) => {
+            // Crear un efecto sutil de partículas al mover el ratón
+            if (Math.random() > 0.7) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.width = '5px';
+                particle.style.height = '5px';
+                particle.style.backgroundColor = '#e94560';
+                particle.style.borderRadius = '50%';
+                particle.style.left = e.clientX + 'px';
+                particle.style.top = e.clientY + 'px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '9999';
+                
+                document.body.appendChild(particle);
+                
+                // Animación
+                particle.animate([
+                    { transform: 'translateY(0) scale(1)', opacity: 0.8 },
+                    { transform: 'translateY(-20px) scale(0)', opacity: 0 }
+                ], {
+                    duration: 1000,
+                    easing: 'ease-out'
+                });
+                
+                // Eliminar después de la animación
+                setTimeout(() => particle.remove(), 1000);
+            }
+        });
+        
+        // Botón de sorpresa
+        document.getElementById('surprise-btn').addEventListener('click', () => {
+            createConfetti();
+            
+            // Mostrar mensaje especial
+            alert('¡Te amo más de lo que las palabras pueden decir! ❤️\n\nEres la mejor parte de mi vida y estoy agradecido por cada momento a tu lado.\n\n¡Feliz aniversario, mi amor!');
+            
+            // Efecto de corazón en pantalla
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.position = 'fixed';
+                    heart.style.color = '#e94560';
+                    heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+                    heart.style.left = Math.random() * 90 + 5 + 'vw';
+                    heart.style.top = Math.random() * 90 + 5 + 'vh';
+                    heart.style.opacity = '0';
+                    heart.style.zIndex = '9999';
+                    heart.style.pointerEvents = 'none';
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Animación
+                    heart.animate([
+                        { transform: 'translateY(0) scale(0.5)', opacity: 0 },
+                        { transform: 'translateY(-30px) scale(1.2)', opacity: 1 },
+                        { transform: 'translateY(-60px) scale(1)', opacity: 0 }
+                    ], {
+                        duration: 2000,
+                        easing: 'ease-out'
+                    });
+                    
+                    // Eliminar después de la animación
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 100);
+            }
+        });
+        
+        // Inicializar contador
+        updateCounter();
+        setInterval(updateCounter, 3600000); // Actualizar cada hora
+        
+        // Inicializar máquina de escribir del encabezado
+        window.addEventListener('DOMContentLoaded', () => {
+            // Animar elementos del encabezado
+            document.querySelector('.title').style.animation = 'fadeInUp 1s forwards 0.5s';
+            document.querySelector('.subtitle').style.animation = 'fadeInUp 1s forwards 1s';
+        });
+    </script>
+</body>
+</html>
